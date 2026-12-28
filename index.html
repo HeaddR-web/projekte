@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Kim-Noah Kämpf</title>
+<meta name="claude:search" content="Persönliche Projektseite. Rechnungen aus Papier legen sich zum Namen zusammen. Darunter läuft ein echtes Programm für den Rechnungsversand zum Anklicken, dazu eine KI-Prüfung, Klebezettel für Websites, ein Chatbot und weitere Projekte.">
+<meta name="description" content="Business Analyst in Ingolstadt. Programme, die ich mit KI gebaut habe, zum Ausprobieren.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231F4E79'/%3E%3Cpath d='M9 6h14v20H9z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="schriften/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stil.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header><canvas id="blaetter" aria-hidden="true"></canvas><h1>Kim-Noah Kämpf</h1></header>
+<main>
+<div class="einleitung text">
+  <p>Ich bin Business Analyst in Ingolstadt. Auf dieser Seite stehen Programme, die ich mit KI gebaut habe. Die ersten drei können Sie direkt hier ausprobieren. Alle Firmen in den Beispielen sind erfunden.</p>
+  <p class="klein"><a href="https://www.linkedin.com/in/kim-noah-k%C3%A4mpf/">LinkedIn</a> &nbsp; <a href="https://github.com/HeaddR-web">GitHub</a></p>
+</div>
+
+<section id="rechnungsversand">
+  <div class="text"><h2>Rechnungsversand für eine Tankstelle</h2>
+    <p>Die Tankstelle hat jede Monatsrechnung ausgedruckt, gefaltet und mit der Post verschickt, geschätzt drei Minuten pro Stück. Jetzt liest das Programm die PDFs aus der Kasse und sucht zu jeder den passenden Kunden. Danach gehen sie per Mail raus. Was nicht eindeutig ist, bleibt liegen. Die erste Fassung ist seit Dezember 2026 im Einsatz.</p>
+    <p>Klicken Sie unten rechts auf „Weiter“ und dann auf „Senden“. Als Passwort geht hier alles. Zwei Rechnungen kommen dabei absichtlich nicht sauber an, damit man sieht, wie das Programm Fehler meldet.</p></div>
+  <div class="fenster">
+    <iframe src="rechnungsversand/index.html" title="Rechnungsversand, Vorführung mit erfundenen Firmen" loading="lazy"></iframe>
+    <p class="klein">Das ist die Oberfläche des Programms. Statt des echten Mailversands antwortet im Hintergrund eine Aufzeichnung. <a href="https://github.com/HeaddR-web/rechnungs-versand">Code auf GitHub</a></p>
+  </div>
+</section>
+
+<section id="anfragen">
+  <div class="text"><h2>Kundenanfragen lesen mit n8n</h2>
+    <p>Ein Malerbetrieb bekommt eine Anfrage, eine KI trägt die Angaben in ein Formular ein. KI erfindet dabei manchmal etwas. Deshalb sucht das Programm jede Angabe noch einmal im Text und fragt nach, wenn sie dort nicht steht.</p></div>
+  <figure class="breitbild"><a href="bilder/n8n.png"><img src="bilder/n8n.png" width="2660" height="520" alt="Der Ablauf in n8n mit den Abschnitten Eingang, Lesen und Ablage. Öffnet das Bild groß." loading="lazy"></a></figure>
+  <div class="probe">
+    <div><label for="nachricht">Anfrage, Sie können den Text ändern</label>
+      <textarea id="nachricht" spellcheck="false"></textarea>
+      <div class="reihe" id="faelle" role="group" aria-label="Beispiele"></div></div>
+    <div><table><thead><tr><th>Angabe</th><th>KI sagt</th><th>Prüfung</th></tr></thead><tbody id="angaben"></tbody></table>
+      <div aria-live="polite" style="margin-top:14px"><p id="fazit"></p><div class="entwurf" id="entwurf"></div></div></div>
+  </div>
+  <p class="klein text" style="margin-top:18px">Die Antworten der KI sind feste Beispiele, die Prüfung rechnet wirklich. Der Ablauf ist noch nicht im Einsatz. <a href="https://github.com/HeaddR-web/anfrage-eingang-n8n">Code auf GitHub</a></p>
+</section>
+
+<section id="zettel">
+  <div class="text"><h2>Klebezettel für Websites</h2>
+    <p>Wenn ich eine Website baue, kommen Rückmeldungen gern als „das da oben ist zu klein“. Mit Klebezettel klickt man auf die Stelle und schreibt die Anmerkung direkt dorthin.</p>
+    <p>Das geht auch auf dieser Seite. Drücken Sie den Knopf und klicken Sie dann auf eine beliebige Stelle. Der Zettel bleibt nur in Ihrem Browser.</p>
+    <div class="reihe" style="margin-top:20px" data-klebezettel-aus><button class="haupt" id="nehmen">Zettel ankleben</button></div>
+    <p class="klein" style="margin-top:18px"><a href="https://github.com/HeaddR-web/klebezettel">Code auf GitHub</a></p></div>
+</section>
+
+<section id="chatbot" class="halb">
+  <div><h2>Chatbot für interne Firmenunterlagen</h2>
+    <p>Mitarbeitende fragen, der Chatbot antwortet aus den Unterlagen der Firma. Jede Person bekommt nur Auskunft aus Ordnern, die sie auch öffnen darf. In der Aufnahme fragen Monteur und Chef nach dem Materialaufschlag, und nur der Chef bekommt ihn genannt.</p>
+    <p>Alles läuft auf dem eigenen Rechner.</p>
+    <p class="klein"><a href="https://github.com/HeaddR-web/rag-chatbot-lokal">Code auf GitHub</a></p></div>
+  <figure><video controls muted playsinline preload="none" width="1000" height="812" poster="bilder/rollen-ende.png" src="bilder/rollen.mp4" aria-label="Aufnahme des Chatbots: Der Monteur bekommt keine Auskunft, der Chef bekommt die Zahlen."></video>
+    <figcaption>29 Sekunden, ohne Ton, 1,5-fache Geschwindigkeit.</figcaption></figure>
+</section>
+
+<section id="jobradar">
+  <div class="text"><h2>JobRadar</h2>
+    <p>Kleine Firmen schreiben Stellen oft nur auf ihre eigene Website. JobRadar sucht Firmen im Umkreis und liest ihre Karriereseiten. Zu jeder Stelle steht dabei, wie gut sie zum eigenen Profil passt.</p></div>
+  <figure><img src="bilder/jobradar.png" width="2400" height="1455" alt="Liste mit Stellen, Firma, Ort und Bewertung in Prozent." loading="lazy">
+    <figcaption><a href="https://github.com/HeaddR-web/kmu-jobradar">Code auf GitHub</a></figcaption></figure>
+</section>
+
+<section id="pruefwerkzeuge">
+  <div class="text"><h2>Prüfwerkzeuge für KI-Agenten</h2>
+    <p>KI-Agenten melden Arbeit manchmal als fertig, obwohl sie es nicht ist. Dieses Werkzeug führt zu jeder Meldung einen Test aus. Der Fall unten ist nachgestellt, das Ergebnis kommt aus dem Werkzeug.</p></div>
+<table class="text" style="margin-top:22px"><thead><tr><th>Der Agent meldet</th><th>Der Test ergibt</th></tr></thead><tbody>
+    <tr><td>Alle SEO-Tests laufen durch</td><td>stimmt</td></tr>
+    <tr><td>Kein Platzhalter mehr auf der Seite</td><td class="fehlt">stimmt nicht, einer steht noch drin</td></tr>
+    <tr><td>Kontaktseite ohne Fehler</td><td class="fehlt">die Seite gibt es gar nicht</td></tr></tbody></table>
+  <p class="klein" style="margin-top:10px"><a href="https://github.com/HeaddR-web/agentic-workspace">Code auf GitHub</a></p>
+</section>
+
+<footer class="text">
+  <h2>Wie ich arbeite</h2>
+  <p>Ich kläre den Ablauf und lege fest, was das Programm tun soll und was es nie tun darf. Den Code schreibt überwiegend Claude Code. Ich prüfe das Ergebnis und entscheide, ob es in den Einsatz geht.</p>
+  <p>Zertifikate: IREB CPRE Foundation Level, Professional Scrum Master I, Professional Scrum Product Owner I.</p>
+  <p>Schreiben Sie mir gern auf <a href="https://www.linkedin.com/in/kim-noah-k%C3%A4mpf/">LinkedIn</a>.</p>
+</footer>
+</main>
+<script src="blaetter.js"></script>
+<script src="regeln.js"></script>
+<script src="seite.js"></script>
+</body>
+</html>
