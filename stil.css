@@ -9,7 +9,7 @@ h2{font-size:30px;font-weight:600;line-height:1.2;text-wrap:balance;margin-botto
 p{text-wrap:pretty}p+p{margin-top:14px}
 a{color:var(--mappe);text-underline-offset:.18em}
 .klein,figcaption{font-size:15px;line-height:1.5;color:var(--leise)}
-main,.kante{width:min(1160px,100% - 40px);margin-inline:auto}
+.innen{width:min(1160px,100% - 40px);margin-inline:auto}
 .text{max-width:660px}
 button{font:500 16px/1.25 Archivo,Helvetica,Arial,sans-serif;min-height:44px;padding:10px 16px;border:1px solid #8a939d;border-radius:4px;background:#fff;color:var(--text);cursor:pointer}
 button.haupt{background:var(--mappe);border-color:var(--mappe);color:#fff}
@@ -18,21 +18,37 @@ button:active{transform:translateY(1px)}
 :focus-visible{outline:3px solid #1b1f24;outline-offset:2px;box-shadow:0 0 0 2px #fff}
 .reihe{display:flex;flex-wrap:wrap;gap:10px}
 
-header{background:var(--mappe);color:#fff;position:relative;height:clamp(300px,56vw,600px);max-height:78svh;overflow:hidden}
-header canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
-h1{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(40px,9vw,120px);font-weight:700}
-.js h1{clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-.einleitung{padding-block:44px 8px;font-size:21px;line-height:1.5}
-section{padding-block:64px 0}
-section>figure,section>.fenster,section>.probe{margin-top:26px}
+.buehne{background:var(--mappe);color:#fff}
+.buehne a{color:#fff}.buehne .klein{color:#d6e2ee}
+.buehne :focus-visible{outline-color:#fff;box-shadow:0 0 0 2px #0d2740}
+.stand{position:relative;padding:64px 20px 48px}
+.stand canvas{display:none}
+h1{font-size:clamp(40px,9vw,120px);font-weight:700;line-height:1}
+.vorspann{max-width:620px;margin-top:28px;font-size:21px;line-height:1.45}
+.programm{width:min(1160px,100%);margin:56px auto 0}
+.programm h2{margin-bottom:4px}.programm p{margin-bottom:16px}
+.programm iframe{display:block;width:100%;height:760px;border:0;background:#f3f4f8}
+.buehne{position:relative}#rechnungsversand{position:absolute;top:100svh}.rollt #rechnungsversand{top:calc(100% - 100svh)}
+.js .stand canvas{display:block;position:absolute;left:0;top:0;width:100%;height:100svh;touch-action:pan-y}
+.js h1{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.js .vorspann{position:relative;margin-top:calc(100svh - 240px)}
+.rollt .buehne{height:260svh}
+.rollt .stand{position:sticky;top:0;height:100svh;padding:0;overflow:hidden}
+.rollt .vorspann{position:absolute;margin:0;left:max(20px,(100% - 1160px)/2);right:20px;bottom:36px}
+.rollt .programm{position:absolute;left:50%;top:0;width:min(1160px,100% - 40px);height:100svh;margin:0;padding:20px 0;display:flex;flex-direction:column;transform:translate(-50%,110svh)}
+.rollt .programm iframe{flex:1;height:auto;min-height:0}
+section{padding-block:72px}
+.gelb{background:#FFE37C}.petrol{background:#062427;color:#fff}.nacht{background:#0E111F;color:#fff}
+.petrol a,.nacht a,.petrol .klein,.nacht .klein,.petrol figcaption,.nacht figcaption{color:#dfe5ea}.gelb a,.gelb .klein{color:#1b1f24}
+.petrol :focus-visible,.nacht :focus-visible{outline-color:#fff;box-shadow:0 0 0 2px #000}
+.gelb button.haupt{background:#1b1f24;border-color:#1b1f24;font-size:20px;padding:16px 24px}
+.innen>figure,.innen>.probe{margin-top:26px}
 figcaption{margin-top:10px;max-width:660px}
 img{display:block;max-width:100%;height:auto}
 figure img{border:1px solid var(--linie);width:100%}
 .halb{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start}
 .halb figure{margin-top:6px}
 
-.fenster iframe{display:block;width:100%;height:760px;border:1px solid #9aa3ad;background:#f3f4f8}
-.fenster .klein{margin-top:10px;max-width:660px}
 
 .probe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;border-top:1px solid var(--linie);padding-top:22px}
 label{display:block;font-weight:600;margin-bottom:8px}
@@ -45,7 +61,18 @@ th{font-weight:600}
 .entwurf{white-space:pre-line;font-size:16px;line-height:1.5;border-left:1px solid #8a939d;padding-left:16px;margin-top:14px}
 .entwurf:empty{display:none}
 video{display:block;width:100%;height:auto;border:1px solid var(--linie)}
-footer{margin-top:88px;border-top:1px solid var(--linie);padding-block:36px 72px}
-@media(max-width:820px){body{font-size:17px}.einleitung{font-size:19px}h2{font-size:26px}.halb,.probe{grid-template-columns:minmax(0,1fr);gap:22px}.fenster iframe{height:78svh;min-height:560px;width:calc(100% + 40px);margin-inline:-20px;border-inline:0}section{padding-top:52px}.breitbild{overflow-x:auto}.breitbild img{width:1100px;max-width:none}}
+footer{padding-block:72px}
+@media(max-width:820px){body{font-size:17px}.vorspann{font-size:18px}h2{font-size:26px}.halb,.probe{grid-template-columns:minmax(0,1fr);gap:22px}section{padding-block:56px}.rollt .programm{width:100%;padding:14px 0 0}.programm h2,.programm p{padding-inline:20px}.programm h2{font-size:22px}.programm p{font-size:15px;margin-bottom:12px}.breitbild{overflow-x:auto}.breitbild img{width:1100px;max-width:none}}
 .impressum{padding-block:40px 80px;margin-inline:auto;width:min(660px,100% - 40px)}
 .impressum h1{position:static;display:block;font-size:30px;font-weight:600;line-height:1.2;margin:28px 0 14px}
+.petrol video,.nacht figure img{border:0}
+.halb{align-items:center}
+#jobradar figure{width:min(1400px,100vw - 40px);margin-left:50%;transform:translateX(-50%)}
+#ablauf a{display:block;position:relative}
+#ablauf svg{position:absolute;inset:0;width:100%;height:100%}
+#ablauf .spur{fill:none;stroke:#1f4e79;stroke-width:7;stroke-linecap:round}
+#ablauf .knoten{fill:none;stroke:#1f4e79;stroke-width:7;opacity:0;transition:opacity .2s}
+#ablauf .knoten.an{opacity:1}
+tbody.wartet td:nth-child(n+2){visibility:hidden}
+@media(max-width:820px){#ablauf svg{width:1100px}}
+#jobradar figcaption{padding-left:max(0px,(100% - 1160px)/2)}

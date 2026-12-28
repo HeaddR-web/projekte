@@ -1,9 +1,23 @@
-// Kopf der Seite: Rechnungen fliegen umher und legen sich zum Namen zusammen.
+// Kopf der Seite: Rechnungen legen sich zum Namen zusammen. Beim Scrollen fliegen sie in das Programm.
 {
   const flaeche = document.getElementById('blaetter'), stift = flaeche.getContext('2d');
   const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const FARBE = '#1F4E79';
   let B, H, dpr, blaetter = [], zeit = 0, maus = null, sichtbar = true, letzte = 0, laeuft = false;
+  // Scrollweg: 0 = Name steht, 1 = Programm steht
+  const buehne = flaeche.closest('.buehne'), programm = document.querySelector('.programm'), vorspann = document.querySelector('.vorspann');
+  let weg = 0, gemalt = -1, ziel = null;
+  const klemme = (x) => Math.max(0, Math.min(1, x)), weich = (x) => x * x * (3 - 2 * x);
+  function scrollen() {
+    if (!buehne || ruhig) return;
+    weg = klemme(-buehne.getBoundingClientRect().top / ((buehne.offsetHeight - innerHeight) * .85));
+    const hoch = weich(klemme((weg - .3) / .55));
+    programm.style.transform = `translate(-50%,${(1 - hoch) * 110}svh)`;
+    vorspann.style.opacity = klemme(1 - weg * 5); vorspann.style.visibility = weg > .2 ? 'hidden' : '';
+    for (const e of programm.querySelectorAll('h2,p')) e.style.opacity = klemme((weg - .74) / .12);
+    const f = programm.querySelector('iframe'); ziel = { x: programm.offsetLeft - programm.offsetWidth / 2, w: programm.offsetWidth, y: f.offsetTop + (1 - hoch) * innerHeight * 1.1 };
+    anwerfen();
+  }
   const zufall = (a, b) => a + Math.random() * (b - a);
 
   // Vorgezeichnete Blätter: Briefkopf, Anschrift, Posten, Summe. Jede Vorlage etwas anders.
@@ -23,14 +37,15 @@
   function ziele() {
     dpr = Math.min(devicePixelRatio || 1, 2);
     B = flaeche.clientWidth; H = flaeche.clientHeight; flaeche.width = B * dpr; flaeche.height = H * dpr;
+    const unten = buehne ? vorspann.offsetHeight + 40 : 0;
     const probe = document.createElement('canvas'); probe.width = B; probe.height = H;
     const p = probe.getContext('2d', { willReadFrequently: true });
-    const zeilen = flaeche.dataset.zeilen ? flaeche.dataset.zeilen.split('|') : ['Kim-Noah', 'Kämpf'];
+    const zeilen = flaeche.dataset.zeilen ? flaeche.dataset.zeilen.split('|') : B < 600 && H > B * 1.3 ? ['Kim-', 'Noah', 'Kämpf'] : ['Kim-Noah', 'Kämpf'];
     p.font = '700 100px Archivo';
     const breiteste = Math.max(...zeilen.map((z) => p.measureText(z).width));
-    const gr = Math.min((B - Math.max(36, B * .1)) / breiteste * 100, H * .84 / (zeilen.length * .95 + .1));
+    const gr = Math.min((B - Math.max(36, B * .1)) / breiteste * 100, (H - unten) * .84 / (zeilen.length * .95 + .1));
     p.font = `700 ${gr}px Archivo`; p.textAlign = 'center';
-    const oben = (H - gr * (zeilen.length * .95 + .1)) / 2;
+    const oben = (H - unten - gr * (zeilen.length * .95 + .1)) / 2;
     zeilen.forEach((z, i) => p.fillText(z, B / 2, oben + gr * (.8 + i * .95)));
     const schritt = Math.max(3.4, gr / 25), bild = p.getImageData(0, 0, B, H).data, liste = [];
     // Versetzte Reihen und etwas Streuung, damit die Ränder nicht nach Raster aussehen
@@ -45,7 +60,7 @@
     const { liste, schritt } = ziele();
     blaetter = liste.map(([zx, zy]) => ({ zx, zy, g: schritt * 1.42, x: zufall(-.1, 1.1) * B, y: zufall(-.2, 1.2) * H, vx: 0, vy: 0,
       dreh: zufall(0, 6.3), kipp: zufall(0, 6.3), tempo: zufall(1.2, 3), tiefe: zufall(.4, 2.6), start: .1 + zx / B * .6 + zufall(0, .3),
-      lage: 0, schief: zufall(-.6, .6), v: vorlagen[Math.random() * 6 | 0] }));
+      lage: 0, ab: zx / B * .25 + zufall(0, .3), zug: zufall(.05, .95), bogen: zufall(-1, 1), nah: Math.random() ** 3 * 9 + 1.5, schief: zufall(-.6, .6), v: vorlagen[Math.random() * 6 | 0] }));
     // Große Blätter vorn, die durchs Bild fliegen und unten hinausfallen
     const nah = Math.round(B / 95);
     for (let i = 0; i < nah; i++) blaetter.push({ gross: true, g: Math.min(H * .2, B * .15) * zufall(.6, 1), x: zufall(-.1, 1.1) * B, y: zufall(0, 1) * H, vx: zufall(-150, 150), vy: zufall(-120, 60),
@@ -75,13 +90,17 @@
         if (b.lage < .995 || ab > .3) bewegt = true;
       }
     }
-    return bewegt || !!maus;
+    const neu = weg !== gemalt; gemalt = weg;
+    return bewegt || !!maus || neu;
   }
 
   function malen() {
     stift.setTransform(dpr, 0, 0, dpr, 0, 0); stift.fillStyle = FARBE; stift.fillRect(0, 0, B, H);
     for (const b of blaetter) {
       if (b.gross && b.y > H + b.g * 1.5) continue;
+      const t = b.gross || !weg ? 0 : weich(klemme((weg - b.ab) / .42));
+      if (t === 1) continue;
+      if (t) { fliegen(b, t); continue; }
       const lose = 1 - b.lage, kipp = Math.cos(b.kipp) * lose + b.lage;
       const w = b.gross ? b.g : b.g * (1 + b.tiefe * lose), h = w * (1.42 * lose + 1.2 * b.lage) * kipp;
       const winkel = (b.gross ? b.dreh * .5 : Math.sin(b.dreh) * 1.3 * lose + b.schief * b.lage), c = Math.cos(winkel) * dpr, s = Math.sin(winkel) * dpr;
@@ -90,6 +109,16 @@
       stift.setTransform(c, s, -s, c, b.x * dpr, b.y * dpr); stift.drawImage(b.v, -w / 2, -h / 2, w, h);
       const dunkel = (1 - Math.abs(kipp)) * .35; if (dunkel > .03) { stift.fillStyle = `rgba(20,34,50,${dunkel})`; stift.fillRect(-w / 2, -h / 2, w, h); }
     }
+  }
+
+  // Ein Blatt auf dem Weg vom Namen in das Programm, t läuft von 0 bis 1
+  function fliegen(b, t) {
+    const mitte = Math.sin(Math.PI * t), kipp = Math.cos(t * 9 * b.bogen) * .6 + .4 * (1 - mitte);
+    const x = b.x + (ziel.x + b.zug * ziel.w - b.x) * t + b.bogen * mitte * B * .16, y = b.y + (Math.min(ziel.y, H) + 60 - b.y) * t - mitte * H * .16 * (1 - Math.abs(b.bogen));
+    const w = b.g * (1 + mitte * b.nah), h = w * (1.2 + .22 * mitte) * (Math.abs(kipp) < .08 ? .08 : kipp), winkel = b.schief + b.bogen * t * 4;
+    const c = Math.cos(winkel) * dpr, s = Math.sin(winkel) * dpr;
+    if (w > 16) { stift.setTransform(c, s, -s, c, (x + 4 * mitte) * dpr, (y + 7 * mitte) * dpr); stift.fillStyle = 'rgba(8,24,42,.28)'; stift.fillRect(-w / 2, -h / 2, w, h); }
+    stift.setTransform(c, s, -s, c, x * dpr, y * dpr); stift.drawImage(b.v, -w / 2, -h / 2, w, h);
   }
 
   function takt(jetzt) {
@@ -107,6 +136,12 @@
   new IntersectionObserver(([e]) => { sichtbar = e.isIntersecting; anwerfen(); }).observe(flaeche);
   let alt = innerWidth, neu;
   addEventListener('resize', () => { if (innerWidth === alt) return; alt = innerWidth; clearTimeout(neu); neu = setTimeout(anlegen, 200); });
-  const los = () => { anlegen(); if (flaeche.dataset.hand !== undefined) window.schritt = (dt) => { rechnen(dt); malen(); }; };
+  if (buehne && !ruhig) {
+    document.documentElement.classList.add('rollt');
+    addEventListener('scroll', scrollen, { passive: true }); addEventListener('resize', scrollen);
+    // Wer mit der Tastatur im Programm landet, soll es auch sehen
+    programm.querySelector('iframe').addEventListener('focus', () => { if (weg < 1) scrollTo({ top: buehne.offsetTop + buehne.offsetHeight - innerHeight }); });
+  }
+  const los = () => { anlegen(); scrollen(); if (flaeche.dataset.hand !== undefined) window.schritt = (dt) => { rechnen(dt); malen(); }; };
   document.fonts.load('700 100px Archivo', 'Kämpf').then(los, los);
 }

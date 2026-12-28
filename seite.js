@@ -33,9 +33,48 @@
     [...$('faelle').children].forEach((k, i) => { k.setAttribute('aria-pressed', FAELLE[i] === f); k.className = FAELLE[i] === f ? 'haupt' : ''; });
     pruefen();
   }
-  $('faelle').append(...FAELLE.map((f) => { const k = text('button', f.name); k.type = 'button'; k.onclick = () => waehlen(f); return k; }));
-  $('nachricht').oninput = pruefen;
+  $('faelle').append(...FAELLE.map((f) => { const k = text('button', f.name); k.type = 'button'; k.onclick = () => { waehlen(f); durchlaufen(); }; return k; }));
+  $('nachricht').oninput = () => { lauf++; stellen(1); zeigen(false); pruefen(); };
   waehlen(FAELLE[0]);
+
+  /* Die Anfrage läuft sichtbar durch den Ablauf, danach erscheint das Ergebnis */
+  const NS = 'http://www.w3.org/2000/svg', plan = document.querySelector('#ablauf svg'), feld = $('ablauf');
+  const svg = (art, attr) => { const n = document.createElementNS(NS, art); for (const k in attr) n.setAttribute(k, attr[k]); plan.append(n); return n; };
+  const PUNKTE = [[138, 290], [312, 290], [485, 290], [659, 290], [849, 207], [1023, 207], [1196, 207], [1370, 207], [1630, 290], [1839, 373], [2063, 290], [2324, 290], [2514, 290]];
+  const linie = PUNKTE.map(([x, y], i) => { if (!i) return `M${x} ${y}`; const [a, b] = PUNKTE[i - 1], m = (a + x) / 2; return `C${m} ${b} ${m} ${y} ${x} ${y}`; }).join('');
+  const spur = svg('path', { class: 'spur', d: linie }), lang = spur.getTotalLength();
+  const knoten = PUNKTE.map(([x, y]) => svg('rect', { class: 'knoten', x: x - 42, y: y - 42, width: 84, height: 84, rx: 12 }));
+  const brief = svg('g', {}); brief.innerHTML = '<rect x="-20" y="-27" width="40" height="54" fill="#fff" stroke="#1f4e79" stroke-width="5"/><path d="M-10 -12h20M-10 0h20M-10 12h12" stroke="#1f4e79" stroke-width="4"/>';
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let lauf = 0;
+  const stellen = (t) => {
+    const p = spur.getPointAtLength(lang * t);
+    spur.style.strokeDasharray = `${lang * t} ${lang}`; brief.setAttribute('transform', `translate(${p.x} ${p.y})`);
+    knoten.forEach((k, i) => k.classList.toggle('an', p.x >= PUNKTE[i][0] - 6));
+    if (feld.scrollWidth > feld.clientWidth) feld.scrollLeft = p.x / 2660 * feld.scrollWidth - feld.clientWidth / 2;
+  };
+  const zeigen = (offen) => { $('angaben').classList.toggle('wartet', offen); $('fazit').parentElement.style.visibility = offen ? 'hidden' : ''; };
+  function durchlaufen() {
+    const meiner = ++lauf, start = performance.now();
+    if (still) { stellen(1); return; }
+    zeigen(true);
+    (function schritt(jetzt) {
+      if (meiner !== lauf) return;
+      const t = Math.min(1, Math.max(0, (jetzt - start) / 2600)); stellen(t);
+      if (t < 1) requestAnimationFrame(schritt); else zeigen(false);
+    })(start);
+  }
+  stellen(still ? 1 : 0);
+  new IntersectionObserver(([x], o) => { if (x.isIntersecting) { o.disconnect(); durchlaufen(); } }, { threshold: .6 }).observe(feld);
+
+  /* Aufnahme des Chatbots läuft, solange sie zu sehen ist. Wer sie anhält, behält recht. */
+  const film = document.querySelector('video');
+  let selbst = false;
+  film.addEventListener('pause', () => { if (!selbst && !film.ended) film.dataset.aus = ''; selbst = false; });
+  if (!still) new IntersectionObserver(([x]) => {
+    if (x.isIntersecting && film.dataset.aus === undefined) film.play().catch(() => {});
+    else if (!x.isIntersecting && !film.paused) { selbst = true; film.pause(); }
+  }, { threshold: .5 }).observe(film);
 
   /* Klebezettel: das echte Skript, geladen beim ersten Griff oder wenn schon Zettel kleben */
   let geladen;
