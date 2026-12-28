@@ -14,7 +14,7 @@
   ];
   const FELDER = [['leistung', 'Arbeit', (w) => w], ['flaeche_qm', 'Fläche', (w) => `${w.toLocaleString('de-DE')} m²`], ['ort', 'Ort', (w) => w]];
   const FAZIT = { Bereit: 'Alle Angaben stehen im Text. Das Büro kann ein Angebot schreiben.', 'Rückfrage': 'Entwurf für die Rückfrage, das Büro schickt ihn ab:', Anrufen: 'Wasser oder Schimmel erwähnt. Hier soll gleich jemand anrufen.' };
-  let fall;
+  let fall, ergebnis;
   function pruefen() {
     const nachricht = $('nachricht').value;
     const daten = { 'Eingabe prüfen': { name: 'Anna Probe', email: 'anna@kunde.example', telefon: '', nachricht, anrufen: /wasserschaden|wasserfleck|schimmel|rohrbruch/i.test(nachricht) }, Fingerabdruck: { fingerabdruck: '0'.repeat(64) } };
@@ -27,6 +27,8 @@
     }));
     $('fazit').textContent = FAZIT[e.status] || 'Zu wenig Angaben. Das sieht sich jemand im Büro an.';
     $('entwurf').textContent = e.entwurf;
+    const falsch = ruft ? null : FELDER.find(([f]) => e[f] === null);
+    ergebnis = ruft ? 'Hier soll gleich jemand anrufen.' : falsch ? `„${falsch[2](fall.ki[falsch[0]].wert)}“ steht nicht in der Anfrage.` : 'Alle Angaben stehen in der Anfrage.';
   }
   function waehlen(f) {
     fall = f; $('nachricht').value = f.nachricht;
@@ -34,7 +36,7 @@
     pruefen();
   }
   $('faelle').append(...FAELLE.map((f) => { const k = text('button', f.name); k.type = 'button'; k.onclick = () => { waehlen(f); durchlaufen(); }; return k; }));
-  $('nachricht').oninput = () => { lauf++; stellen(1); zeigen(false); pruefen(); };
+  $('nachricht').oninput = () => { lauf++; pruefen(); stellen(1); zeigen(false); };
   waehlen(FAELLE[0]);
 
   /* Die Anfrage läuft sichtbar durch den Ablauf, danach erscheint das Ergebnis */
@@ -47,11 +49,13 @@
   const brief = svg('g', {}); brief.innerHTML = '<rect x="-20" y="-27" width="40" height="54" fill="#fff" stroke="#1f4e79" stroke-width="5"/><path d="M-10 -12h20M-10 0h20M-10 12h12" stroke="#1f4e79" stroke-width="4"/>';
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let lauf = 0;
+  const TEXTE = ['Eine Anfrage kommt an.', 'Eine Anfrage kommt an.', 'Ist sie vollständig?', 'Ist sie vollständig?', 'War sie schon einmal da?', 'War sie schon einmal da?', 'War sie schon einmal da?', 'War sie schon einmal da?', 'Muss sofort jemand anrufen?', 'Die KI liest die Angaben heraus.', 'Das Programm prüft die KI.', 'Der Vorgang wird abgelegt.'];
   const stellen = (t) => {
     const p = spur.getPointAtLength(lang * t);
     spur.style.strokeDasharray = `${lang * t} ${lang}`; brief.setAttribute('transform', `translate(${p.x} ${p.y})`);
     knoten.forEach((k, i) => k.classList.toggle('an', p.x >= PUNKTE[i][0] - 6));
-    if (feld.scrollWidth > feld.clientWidth) feld.scrollLeft = p.x / 2660 * feld.scrollWidth - feld.clientWidth / 2;
+    const wo = PUNKTE.findLastIndex(([x]) => p.x >= x - 6); $('schritt').textContent = t === 1 ? ergebnis : TEXTE[wo];
+    if (!still && feld.scrollWidth > feld.clientWidth) feld.scrollLeft = p.x / 2660 * feld.scrollWidth - feld.clientWidth / 2;
   };
   const zeigen = (offen) => { $('angaben').classList.toggle('wartet', offen); $('fazit').parentElement.style.visibility = offen ? 'hidden' : ''; };
   function durchlaufen() {
@@ -60,7 +64,7 @@
     zeigen(true);
     (function schritt(jetzt) {
       if (meiner !== lauf) return;
-      const t = Math.min(1, Math.max(0, (jetzt - start) / 2600)); stellen(t);
+      const t = Math.min(1, Math.max(0, (jetzt - start) / 5200)); stellen(t);
       if (t < 1) requestAnimationFrame(schritt); else zeigen(false);
     })(start);
   }

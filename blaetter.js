@@ -6,10 +6,10 @@
   let B, H, dpr, blaetter = [], zeit = 0, maus = null, sichtbar = true, letzte = 0, laeuft = false;
   // Scrollweg: 0 = Name steht, 1 = Programm steht
   const buehne = flaeche.closest('.buehne'), programm = document.querySelector('.programm'), vorspann = document.querySelector('.vorspann');
-  let weg = 0, gemalt = -1, ziel = null;
+  let rollt = false, weg = 0, gemalt = -1, ziel = null;
   const klemme = (x) => Math.max(0, Math.min(1, x)), weich = (x) => x * x * (3 - 2 * x);
   function scrollen() {
-    if (!buehne || ruhig) return;
+    if (!rollt) return;
     weg = klemme(-buehne.getBoundingClientRect().top / ((buehne.offsetHeight - innerHeight) * .85));
     const hoch = weich(klemme((weg - .3) / .55));
     programm.style.transform = `translate(-50%,${(1 - hoch) * 110}svh)`;
@@ -37,6 +37,7 @@
   function ziele() {
     dpr = Math.min(devicePixelRatio || 1, 2);
     B = flaeche.clientWidth; H = flaeche.clientHeight; flaeche.width = B * dpr; flaeche.height = H * dpr;
+    if (buehne && !rollt) vorspann.style.marginTop = `${Math.max(120, H - vorspann.offsetHeight - 100)}px`;
     const unten = buehne ? vorspann.offsetHeight + 40 : 0;
     const probe = document.createElement('canvas'); probe.width = B; probe.height = H;
     const p = probe.getContext('2d', { willReadFrequently: true });
@@ -47,7 +48,7 @@
     p.font = `700 ${gr}px Archivo`; p.textAlign = 'center';
     const oben = (H - unten - gr * (zeilen.length * .95 + .1)) / 2;
     zeilen.forEach((z, i) => p.fillText(z, B / 2, oben + gr * (.8 + i * .95)));
-    const schritt = Math.max(3.4, gr / 25), bild = p.getImageData(0, 0, B, H).data, liste = [];
+    const schritt = Math.max(B < 600 ? 5.6 : 3.4, gr / 25), bild = p.getImageData(0, 0, B, H).data, liste = [];
     // Versetzte Reihen und etwas Streuung, damit die Ränder nicht nach Raster aussehen
     for (let y = schritt / 2, reihe = 0; y < H; y += schritt * .87, reihe++) for (let x = (reihe % 2) * schritt / 2; x < B; x += schritt) {
       const px = x + zufall(-.22, .22) * schritt, py = y + zufall(-.22, .22) * schritt;
@@ -60,7 +61,7 @@
     const { liste, schritt } = ziele();
     blaetter = liste.map(([zx, zy]) => ({ zx, zy, g: schritt * 1.42, x: zufall(-.1, 1.1) * B, y: zufall(-.2, 1.2) * H, vx: 0, vy: 0,
       dreh: zufall(0, 6.3), kipp: zufall(0, 6.3), tempo: zufall(1.2, 3), tiefe: zufall(.4, 2.6), start: .1 + zx / B * .6 + zufall(0, .3),
-      lage: 0, ab: zx / B * .25 + zufall(0, .3), zug: zufall(.05, .95), bogen: zufall(-1, 1), nah: Math.random() ** 3 * 9 + 1.5, schief: zufall(-.6, .6), v: vorlagen[Math.random() * 6 | 0] }));
+      lage: 0, ab: zx / B * .25 + zufall(0, .3), zug: zufall(.05, .95), bogen: zufall(-1, 1), nah: Math.random() ** 3 * (B < 600 ? 5 : 7) + 1, schief: zufall(-.6, .6), v: vorlagen[Math.random() * 6 | 0] }));
     // Große Blätter vorn, die durchs Bild fliegen und unten hinausfallen
     const nah = Math.round(B / 95);
     for (let i = 0; i < nah; i++) blaetter.push({ gross: true, g: Math.min(H * .2, B * .15) * zufall(.6, 1), x: zufall(-.1, 1.1) * B, y: zufall(0, 1) * H, vx: zufall(-150, 150), vy: zufall(-120, 60),
@@ -114,8 +115,8 @@
   // Ein Blatt auf dem Weg vom Namen in das Programm, t läuft von 0 bis 1
   function fliegen(b, t) {
     const mitte = Math.sin(Math.PI * t), kipp = Math.cos(t * 9 * b.bogen) * .6 + .4 * (1 - mitte);
-    const x = b.x + (ziel.x + b.zug * ziel.w - b.x) * t + b.bogen * mitte * B * .16, y = b.y + (Math.min(ziel.y, H) + 60 - b.y) * t - mitte * H * .16 * (1 - Math.abs(b.bogen));
-    const w = b.g * (1 + mitte * b.nah), h = w * (1.2 + .22 * mitte) * (Math.abs(kipp) < .08 ? .08 : kipp), winkel = b.schief + b.bogen * t * 4;
+    const x = b.x + (ziel.x + (.5 + (b.zug - .5) * .3) * ziel.w - b.x) * t + b.bogen * mitte * B * .16, y = b.y + (Math.min(ziel.y, H) + 60 - b.y) * t - mitte * H * .16 * (1 - Math.abs(b.bogen));
+    const w = b.g * (1 + mitte * b.nah) * (1 - t ** 4 * .6), h = w * (1.2 + .22 * mitte) * (Math.abs(kipp) < .08 ? .08 : kipp), winkel = b.schief + b.bogen * t * 4;
     const c = Math.cos(winkel) * dpr, s = Math.sin(winkel) * dpr;
     if (w > 16) { stift.setTransform(c, s, -s, c, (x + 4 * mitte) * dpr, (y + 7 * mitte) * dpr); stift.fillStyle = 'rgba(8,24,42,.28)'; stift.fillRect(-w / 2, -h / 2, w, h); }
     stift.setTransform(c, s, -s, c, x * dpr, y * dpr); stift.drawImage(b.v, -w / 2, -h / 2, w, h);
@@ -136,11 +137,15 @@
   new IntersectionObserver(([e]) => { sichtbar = e.isIntersecting; anwerfen(); }).observe(flaeche);
   let alt = innerWidth, neu;
   addEventListener('resize', () => { if (innerWidth === alt) return; alt = innerWidth; clearTimeout(neu); neu = setTimeout(anlegen, 200); });
-  if (buehne && !ruhig) {
+  // Auf sehr flachen Schirmen (Handy quer) steht das Programm einfach darunter
+  if (buehne && !ruhig && innerHeight >= 560) {
+    rollt = true;
     document.documentElement.classList.add('rollt');
     addEventListener('scroll', scrollen, { passive: true }); addEventListener('resize', scrollen);
     // Wer mit der Tastatur im Programm landet, soll es auch sehen
-    programm.querySelector('iframe').addEventListener('focus', () => { if (weg < 1) scrollTo({ top: buehne.offsetTop + buehne.offsetHeight - innerHeight }); });
+    const rahmen = programm.querySelector('iframe'), hin = () => { if (weg < 1) scrollTo({ top: buehne.offsetTop + buehne.offsetHeight - innerHeight, behavior: 'instant' }); };
+    const horchen = () => { try { rahmen.contentDocument.addEventListener('focusin', hin); } catch { /* fremder Rahmen */ } };
+    rahmen.addEventListener('focus', hin); rahmen.addEventListener('load', horchen); horchen();
   }
   const los = () => { anlegen(); scrollen(); if (flaeche.dataset.hand !== undefined) window.schritt = (dt) => { rechnen(dt); malen(); }; };
   document.fonts.load('700 100px Archivo', 'Kämpf').then(los, los);

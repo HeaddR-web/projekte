@@ -24,6 +24,7 @@
     <h2>Rechnungsversand für eine Tankstelle</h2>
     <p>Klicken Sie auf „Weiter“ und dann auf „Senden“. Als Passwort geht hier alles.</p>
     <iframe src="rechnungsversand/index.html" title="Rechnungsversand, Vorführung mit erfundenen Firmen"></iframe>
+    <noscript><p>Zum Ausprobieren braucht die Seite JavaScript.</p></noscript>
   </div>
 </div></div>
 <section><div class="innen">
@@ -36,6 +37,7 @@
   <div class="text"><h2>Kundenanfragen lesen mit n8n</h2>
     <p>Ein Malerbetrieb bekommt eine Anfrage, eine KI trägt die Angaben in ein Formular ein. KI erfindet dabei manchmal etwas. Deshalb sucht das Programm jede Angabe noch einmal im Text und fragt nach, wenn sie dort nicht steht.</p></div>
   <figure class="breitbild" id="ablauf"><a href="bilder/n8n.png"><img src="bilder/n8n.png" width="2660" height="520" alt="Der Ablauf in n8n mit den Abschnitten Eingang, Lesen und Ablage. Öffnet das Bild groß." loading="lazy"><svg viewBox="0 0 2660 520" aria-hidden="true"></svg></a></figure>
+  <p id="schritt" aria-hidden="true"></p>
   <div class="probe">
     <div><label for="nachricht">Anfrage, Sie können den Text ändern</label>
       <textarea id="nachricht" spellcheck="false"></textarea>
@@ -46,27 +48,33 @@
   <p class="klein text" style="margin-top:18px">Die Antworten der KI sind feste Beispiele, die Prüfung rechnet wirklich. Der Ablauf ist noch nicht im Einsatz. <a href="https://github.com/HeaddR-web/anfrage-eingang-n8n">Code auf GitHub</a></p>
 </div></section>
 
-<section id="zettel" class="gelb"><div class="innen">
+<section id="zettel" class="gelb"><div class="innen halb">
   <div class="text"><h2>Klebezettel für Websites</h2>
     <p>Wenn ich eine Website baue, kommen Rückmeldungen gern als „das da oben ist zu klein“. Mit Klebezettel klickt man auf die Stelle und schreibt die Anmerkung direkt dorthin.</p>
     <p>Das geht auch auf dieser Seite. Drücken Sie den Knopf und klicken Sie dann auf eine beliebige Stelle. Der Zettel bleibt nur in Ihrem Browser.</p>
     <div class="reihe" style="margin-top:20px" data-klebezettel-aus><button class="haupt" id="nehmen">Zettel ankleben</button></div>
     <p class="klein" style="margin-top:18px"><a href="https://github.com/HeaddR-web/klebezettel">Code auf GitHub</a></p></div>
+  <figure><img src="bilder/zettel.png" width="1120" height="840" alt="Auf einer Website steht „Unser Saal hat Platz für 60 Gäste.“ Daran klebt eine Anmerkung von Anna: „Es sind 80 Plätze.“" loading="lazy"></figure>
 </div></section>
 
-<section id="chatbot" class="petrol"><div class="innen halb">
+<section id="chatbot" class="petrol"><div class="innen">
+  <h2 class="frage">„Wie viel Aufschlag auf Material?“</h2>
+  <div class="antworten">
+    <div><h3>Der Monteur fragt</h3><blockquote>Dazu finde ich in den Unterlagen, die du sehen kannst, nichts.</blockquote></div>
+    <div><h3>Der Chef fragt</h3><blockquote>Wir schlagen auf den Einkaufspreis von Material 25&nbsp;% auf.</blockquote></div></div>
+</div><div class="innen halb">
   <div><h2>Chatbot für interne Firmenunterlagen</h2>
-    <p>Mitarbeitende fragen, der Chatbot antwortet aus den Unterlagen der Firma. Jede Person bekommt nur Auskunft aus Ordnern, die sie auch öffnen darf. In der Aufnahme fragen Monteur und Chef nach dem Materialaufschlag, und nur der Chef bekommt ihn genannt.</p>
+    <p>Mitarbeitende fragen, der Chatbot antwortet aus den Unterlagen der Firma. Jede Person bekommt nur Auskunft aus Ordnern, die sie auch öffnen darf.</p>
     <p>Alles läuft auf dem eigenen Rechner.</p>
     <p class="klein"><a href="https://github.com/HeaddR-web/rag-chatbot-lokal">Code auf GitHub</a></p></div>
   <figure><video controls muted playsinline preload="none" width="1000" height="812" poster="bilder/rollen-ende.png" src="bilder/rollen.mp4" aria-label="Aufnahme des Chatbots: Der Monteur bekommt keine Auskunft, der Chef bekommt die Zahlen."></video>
-    <figcaption>29 Sekunden, ohne Ton, 1,5-fache Geschwindigkeit.</figcaption></figure>
+    <figcaption>Die Aufnahme zu beiden Antworten. 29 Sekunden, ohne Ton, 1,5-fache Geschwindigkeit.</figcaption></figure>
 </div></section>
 
 <section id="pruefwerkzeuge"><div class="innen">
   <div class="text"><h2>Prüfwerkzeuge für KI-Agenten</h2>
     <p>KI-Agenten melden Arbeit manchmal als fertig, obwohl sie es nicht ist. Dieses Werkzeug führt zu jeder Meldung einen Test aus. Der Fall unten ist nachgestellt, das Ergebnis kommt aus dem Werkzeug.</p></div>
-<table class="text" style="margin-top:22px"><thead><tr><th>Der Agent meldet</th><th>Der Test ergibt</th></tr></thead><tbody>
+<table class="gross"><thead><tr><th>Der Agent meldet</th><th>Der Test ergibt</th></tr></thead><tbody>
     <tr><td>Alle SEO-Tests laufen durch</td><td>stimmt</td></tr>
     <tr><td>Kein Platzhalter mehr auf der Seite</td><td class="fehlt">stimmt nicht, einer steht noch drin</td></tr>
     <tr><td>Kontaktseite ohne Fehler</td><td class="fehlt">die Seite gibt es gar nicht</td></tr></tbody></table>
