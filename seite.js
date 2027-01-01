@@ -59,7 +59,7 @@
     const meiner = ++lauf, start = performance.now();
     (function schritt(jetzt) {
       if (meiner !== lauf) return;
-      const t = Math.min(1, Math.max(0, (jetzt - start) / 5200)); stellen(t);
+      const t = Math.min(1, Math.max(0, (jetzt - start) / 3600)); stellen(t);
       if (t < 1) requestAnimationFrame(schritt);
     })(start);
   }
