@@ -14,7 +14,7 @@
   ];
   const FELDER = [['leistung', 'Arbeit', (w) => w], ['flaeche_qm', 'Fläche', (w) => `${w.toLocaleString('de-DE')} m²`], ['ort', 'Ort', (w) => w]];
   const FAZIT = { Bereit: 'Alle Angaben stehen im Text. Das Büro kann ein Angebot schreiben.', 'Rückfrage': 'Entwurf für die Rückfrage, das Büro schickt ihn ab:', Anrufen: 'Wasser oder Schimmel erwähnt. Hier soll gleich jemand anrufen.' };
-  let fall, ergebnis;
+  let fall;
   function pruefen() {
     const nachricht = $('nachricht').value;
     const daten = { 'Eingabe prüfen': { name: 'Anna Probe', email: 'anna@kunde.example', telefon: '', nachricht, anrufen: /wasserschaden|wasserfleck|schimmel|rohrbruch/i.test(nachricht) }, Fingerabdruck: { fingerabdruck: '0'.repeat(64) } };
@@ -27,26 +27,24 @@
     }));
     $('fazit').textContent = FAZIT[e.status] || 'Zu wenig Angaben. Das sieht sich jemand im Büro an.';
     $('entwurf').textContent = e.entwurf;
-    const falsch = ruft ? null : FELDER.find(([f]) => e[f] === null);
-    ergebnis = ruft ? 'Hier soll gleich jemand anrufen.' : falsch ? `„${falsch[2](fall.ki[falsch[0]].wert)}“ steht nicht in der Anfrage.` : 'Alle Angaben stehen in der Anfrage.';
   }
   function waehlen(f) {
     fall = f; $('nachricht').value = f.nachricht;
-    [...$('faelle').children].forEach((k, i) => { k.setAttribute('aria-pressed', FAELLE[i] === f); k.className = FAELLE[i] === f ? 'haupt' : ''; });
+    [...$('faelle').children].forEach((k, i) => { k.setAttribute('aria-pressed', FAELLE[i] === f); k.className = FAELLE[i] === f ? 'knopf' : 'knopf hell'; });
     pruefen();
   }
-  $('faelle').append(...FAELLE.map((f) => { const k = text('button', f.name); k.type = 'button'; k.onclick = () => { waehlen(f); durchlaufen(); }; return k; }));
-  $('nachricht').oninput = () => { lauf++; pruefen(); stellen(1); zeigen(false); };
+  $('faelle').append(...FAELLE.map((f) => { const k = text('button', f.name); k.type = 'button'; k.onclick = () => waehlen(f); return k; }));
+  $('nachricht').oninput = pruefen;
   waehlen(FAELLE[0]);
 
   /* Die Anfrage läuft sichtbar durch den Ablauf, danach erscheint das Ergebnis */
-  const NS = 'http://www.w3.org/2000/svg', plan = document.querySelector('#ablauf svg'), feld = $('ablauf');
+  const NS = 'http://www.w3.org/2000/svg', plan = document.querySelector('#ablauf svg'), feld = document.querySelector('.lauf');
   const svg = (art, attr) => { const n = document.createElementNS(NS, art); for (const k in attr) n.setAttribute(k, attr[k]); plan.append(n); return n; };
   const PUNKTE = [[138, 290], [312, 290], [485, 290], [659, 290], [849, 207], [1023, 207], [1196, 207], [1370, 207], [1630, 290], [1839, 373], [2063, 290], [2324, 290], [2514, 290]];
   const linie = PUNKTE.map(([x, y], i) => { if (!i) return `M${x} ${y}`; const [a, b] = PUNKTE[i - 1], m = (a + x) / 2; return `C${m} ${b} ${m} ${y} ${x} ${y}`; }).join('');
   const spur = svg('path', { class: 'spur', d: linie }), lang = spur.getTotalLength();
   const knoten = PUNKTE.map(([x, y]) => svg('rect', { class: 'knoten', x: x - 42, y: y - 42, width: 84, height: 84, rx: 12 }));
-  const brief = svg('g', {}); brief.innerHTML = '<rect x="-20" y="-27" width="40" height="54" fill="#fff" stroke="#1f4e79" stroke-width="5"/><path d="M-10 -12h20M-10 0h20M-10 12h12" stroke="#1f4e79" stroke-width="4"/>';
+  const brief = svg('g', {}); brief.innerHTML = '<rect x="-20" y="-27" width="40" height="54" fill="#fff" stroke="#1d5c3a" stroke-width="5"/><path d="M-10 -12h20M-10 0h20M-10 12h12" stroke="#1d5c3a" stroke-width="4"/>';
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let lauf = 0;
   const TEXTE = ['Eine Anfrage kommt an.', 'Eine Anfrage kommt an.', 'Ist sie vollständig?', 'Ist sie vollständig?', 'War sie schon einmal da?', 'War sie schon einmal da?', 'War sie schon einmal da?', 'War sie schon einmal da?', 'Muss sofort jemand anrufen?', 'Die KI liest die Angaben heraus.', 'Das Programm prüft die KI.', 'Der Vorgang wird abgelegt.'];
@@ -54,31 +52,42 @@
     const p = spur.getPointAtLength(lang * t);
     spur.style.strokeDasharray = `${lang * t} ${lang}`; brief.setAttribute('transform', `translate(${p.x} ${p.y})`);
     knoten.forEach((k, i) => k.classList.toggle('an', p.x >= PUNKTE[i][0] - 6));
-    const wo = PUNKTE.findLastIndex(([x]) => p.x >= x - 6); $('schritt').textContent = t === 1 ? ergebnis : TEXTE[wo];
+    const wo = PUNKTE.findLastIndex(([x]) => p.x >= x - 6); $('schritt').textContent = t === 1 ? 'Die KI sagt 120 m². In der Anfrage steht das nicht.' : TEXTE[wo];
     if (!still && feld.scrollWidth > feld.clientWidth) feld.scrollLeft = p.x / 2660 * feld.scrollWidth - feld.clientWidth / 2;
   };
-  const zeigen = (offen) => { $('angaben').classList.toggle('wartet', offen); $('fazit').parentElement.style.visibility = offen ? 'hidden' : ''; };
   function durchlaufen() {
     const meiner = ++lauf, start = performance.now();
-    if (still) { stellen(1); return; }
-    zeigen(true);
     (function schritt(jetzt) {
       if (meiner !== lauf) return;
       const t = Math.min(1, Math.max(0, (jetzt - start) / 5200)); stellen(t);
-      if (t < 1) requestAnimationFrame(schritt); else zeigen(false);
+      if (t < 1) requestAnimationFrame(schritt);
     })(start);
   }
   stellen(still ? 1 : 0);
-  new IntersectionObserver(([x], o) => { if (x.isIntersecting) { o.disconnect(); durchlaufen(); } }, { threshold: .6 }).observe(feld);
+  if (!still) new IntersectionObserver(([x], o) => { if (x.isIntersecting) { o.disconnect(); durchlaufen(); } }, { threshold: .6 }).observe(feld);
 
-  /* Aufnahme des Chatbots läuft, solange sie zu sehen ist. Wer sie anhält, behält recht. */
+  /* Fenster: Jeder Link auf #name öffnet das Fenster mit dieser id, auch von außen */
   const film = document.querySelector('video');
-  let selbst = false;
-  film.addEventListener('pause', () => { if (!selbst && !film.ended) film.dataset.aus = ''; selbst = false; });
-  if (!still) new IntersectionObserver(([x]) => {
-    if (x.isIntersecting && film.dataset.aus === undefined) film.play().catch(() => {});
-    else if (!x.isIntersecting && !film.paused) { selbst = true; film.pause(); }
-  }, { threshold: .5 }).observe(film);
+  for (const d of document.querySelectorAll('dialog')) {
+    const zu = text('button', '×', 'knopf hell zu'); zu.type = 'button'; zu.setAttribute('aria-label', 'Schließen'); zu.onclick = () => d.close();
+    d.prepend(zu);
+    d.addEventListener('click', (e) => { const r = d.getBoundingClientRect(); if (e.target === d && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) d.close(); });
+    d.addEventListener('close', () => { if (d.contains(film)) film.pause(); if (location.hash === '#' + d.id) history.replaceState(null, '', location.pathname + location.search); });
+  }
+  const oeffnen = (name) => {
+    const d = document.getElementById(name);
+    if (!(d instanceof HTMLDialogElement) || d.open) return false;
+    document.querySelectorAll('dialog[open]').forEach((x) => x.close());
+    d.showModal(); d.scrollTop = 0;
+    if (d.contains(film) && !still) film.play().catch(() => {});
+    return true;
+  };
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest?.('a[href^="#"]');
+    if (a && !e.defaultPrevented && oeffnen(a.hash.slice(1))) e.preventDefault();
+  });
+  addEventListener('hashchange', () => oeffnen(location.hash.slice(1)));
+  oeffnen(location.hash.slice(1));
 
   /* Klebezettel: das echte Skript, geladen beim ersten Griff oder wenn schon Zettel kleben */
   let geladen;

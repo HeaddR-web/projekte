@@ -3,100 +3,109 @@
 <head>
 <meta charset="utf-8">
 <title>Kim-Noah Kämpf</title>
-<meta name="claude:search" content="Persönliche Projektseite. Rechnungen aus Papier legen sich zum Namen zusammen. Darunter läuft ein echtes Programm für den Rechnungsversand zum Anklicken, dazu eine KI-Prüfung, Klebezettel für Websites, ein Chatbot und weitere Projekte.">
+<meta name="claude:search" content="Persönliche Projektseite. Links Name und Zertifikate, rechts Programme als große Kacheln: Rechnungsversand zum Anklicken, KI-Prüfung, Klebezettel für Websites, ein Firmen-Chatbot und JobRadar.">
 <meta name="description" content="Business Analyst in Ingolstadt. Programme, die ich mit KI gebaut habe, zum Ausprobieren.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231F4E79'/%3E%3Cpath d='M9 6h14v20H9z' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="preload" href="schriften/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316181c'/%3E%3Cpath d='M10 7v18M22 7 11 16l11 9' stroke='%23fff' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+<link rel="preload" href="schriften/mona.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="stil.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
-<body>
-<main>
-<div class="buehne"><span id="rechnungsversand"></span><div class="stand">
-  <canvas id="blaetter" aria-hidden="true"></canvas>
+<body class="seite">
+<header>
   <h1>Kim-Noah Kämpf</h1>
-  <div class="vorspann">
-    <p>Ich bin Business Analyst in Ingolstadt und baue Programme mit KI. Drei davon können Sie hier ausprobieren.</p>
-    <p class="klein"><a href="https://www.linkedin.com/in/kim-noah-k%C3%A4mpf/">LinkedIn</a> &nbsp; <a href="https://github.com/HeaddR-web">GitHub</a></p>
-  </div>
-  <div class="programm">
-    <h2>Rechnungsversand für eine Tankstelle</h2>
-    <p>Klicken Sie auf „Weiter“ und dann auf „Senden“. Als Passwort geht hier alles.</p>
-    <iframe src="rechnungsversand/index.html" title="Rechnungsversand, Vorführung mit erfundenen Firmen"></iframe>
-    <noscript><p>Zum Ausprobieren braucht die Seite JavaScript.</p></noscript>
-  </div>
-</div></div>
-<section><div class="innen">
-  <div class="text">
-    <p>Die Tankstelle hat jede Monatsrechnung ausgedruckt, gefaltet und mit der Post verschickt, geschätzt drei Minuten pro Stück. Jetzt liest das Programm die PDFs aus der Kasse und sucht zu jeder den passenden Kunden. Danach gehen sie per Mail raus. Die erste Fassung ist seit Dezember 2026 im Einsatz.</p>
-    <p class="klein">Oben läuft die Oberfläche des Programms. Statt des echten Mailversands antwortet eine Aufzeichnung, in der zwei Rechnungen absichtlich nicht sauber ankommen. Alle Firmen auf dieser Seite sind erfunden. <a href="https://github.com/HeaddR-web/rechnungs-versand">Code auf GitHub</a></p></div>
-</div></section>
+  <p class="wer">Business Analyst in Ingolstadt. Ich baue Programme mit KI.</p>
+  <p class="wege"><a class="knopf" href="https://github.com/HeaddR-web">GitHub</a> <a class="knopf hell" href="https://www.linkedin.com/in/kim-noah-k%C3%A4mpf/">LinkedIn</a></p>
+  <h2>Zertifikate</h2>
+  <ul class="urkunden">
+    <li><a href="#cpre"><img src="bilder/cpre.jpg" width="1241" height="1755" alt=""><span><b>CPRE Foundation Level</b>IREB, September 2025</span></a></li>
+    <li><a href="#psm"><img src="bilder/psm.jpg" width="1650" height="1275" alt=""><span><b>Professional Scrum Master I</b>Scrum.org, Dezember 2025</span></a></li>
+    <li><a href="#pspo"><img src="bilder/pspo.jpg" width="1650" height="1275" alt=""><span><b>Professional Scrum Product Owner I</b>Scrum.org, Dezember 2025</span></a></li>
+  </ul>
+  <h2>Weiterbildung</h2>
+  <p>Claude Code 101 und Claude Code in Action, Anthropic, Dezember 2026</p>
+  <h2>Studium</h2>
+  <p>Digital Business (B.A.), Technische Hochschule Ingolstadt</p>
+</header>
 
-<section id="anfragen"><div class="innen">
-  <div class="text"><h2>Kundenanfragen lesen mit n8n</h2>
-    <p>Ein Malerbetrieb bekommt eine Anfrage, eine KI trägt die Angaben in ein Formular ein. KI erfindet dabei manchmal etwas. Deshalb sucht das Programm jede Angabe noch einmal im Text und fragt nach, wenn sie dort nicht steht.</p></div>
-  <figure class="breitbild" id="ablauf"><a href="bilder/n8n.png"><img src="bilder/n8n.png" width="2660" height="520" alt="Der Ablauf in n8n mit den Abschnitten Eingang, Lesen und Ablage. Öffnet das Bild groß." loading="lazy"><svg viewBox="0 0 2660 520" aria-hidden="true"></svg></a></figure>
-  <p id="schritt" aria-hidden="true"></p>
+<main>
+<figure class="breit" id="rechnungsversand">
+  <div class="kachel flieder"><iframe src="rechnungsversand/index.html" title="Rechnungsversand, Vorführung mit erfundenen Firmen"></iframe></div>
+  <figcaption><h2>Rechnungsversand für eine Tankstelle</h2>
+    <div><p>Die Tankstelle hat jede Monatsrechnung gedruckt und mit der Post verschickt. Jetzt liest das Programm die PDFs, findet den Kunden und verschickt die Mail. Im Einsatz seit Dezember 2026.</p>
+    <p><b>Oben können Sie es bedienen.</b> Auf „Weiter“ klicken, dann auf „Senden“. Als Passwort geht hier alles.</p>
+    <p class="klein">Den Mailversand ersetzt eine Aufzeichnung, in der zwei Rechnungen absichtlich nicht sauber ankommen. Alle Firmen auf dieser Seite sind erfunden. <a href="https://github.com/HeaddR-web/rechnungs-versand">Code auf GitHub</a></p></div></figcaption>
+</figure>
+
+<figure class="breit">
+  <div class="kachel salbei" id="ablauf"><div class="lauf"><img src="bilder/n8n.png" width="2660" height="520" alt="Der Ablauf in n8n mit den Abschnitten Eingang, Lesen und Ablage."><svg viewBox="0 0 2660 520" aria-hidden="true"></svg></div><p id="schritt" aria-hidden="true"></p></div>
+  <figcaption><h2>Kundenanfragen lesen mit n8n</h2>
+    <div><p>Eine KI trägt die Angaben aus der Anfrage in ein Formular ein. Weil KI manchmal etwas erfindet, sucht das Programm jede Angabe noch einmal im Text.</p>
+    <p class="wege"><a class="knopf nurjs" href="#anfragen">Selbst testen</a> <a class="knopf hell" href="https://github.com/HeaddR-web/anfrage-eingang-n8n">Code auf GitHub</a></p></div></figcaption>
+</figure>
+
+<figure>
+  <a class="kachel petrol" href="#chatbot" aria-label="Chatbot ansehen"><img class="chat" src="bilder/chat.png" width="521" height="622" alt="" loading="lazy"></a>
+  <figcaption><h2>Chatbot für Firmenunterlagen</h2><p>Er antwortet aus den Unterlagen der Firma. Jede Person erfährt nur, was sie sehen darf. Alles läuft auf dem eigenen Rechner.</p>
+    <p class="wege"><a class="knopf" href="#chatbot">Aufnahme ansehen</a> <a class="knopf hell" href="https://github.com/HeaddR-web/rag-chatbot-lokal">Code auf GitHub</a></p></figcaption>
+</figure>
+
+<figure id="zettel">
+  <div class="kachel gelb"><img class="note" src="bilder/zettel.png" width="1120" height="840" alt="An dem Satz „Unser Saal hat Platz für 60 Gäste“ klebt eine Anmerkung von Anna: „Es sind 80 Plätze.“" loading="lazy"></div>
+  <figcaption><h2>Klebezettel für Websites</h2><p>Statt „das da oben ist zu klein“ klickt man auf die Stelle und schreibt die Anmerkung dorthin. Das geht auch auf dieser Seite.</p>
+    <p class="wege"><button class="knopf nurjs" id="nehmen" type="button">Zettel ankleben</button> <a class="knopf hell" href="https://github.com/HeaddR-web/klebezettel">Code auf GitHub</a></p></figcaption>
+</figure>
+
+<figure>
+  <a class="kachel nacht" href="#jobradar" aria-label="JobRadar groß ansehen"><img class="radar" src="bilder/jobradar.png" width="2400" height="1455" alt="" loading="lazy"></a>
+  <figcaption><h2>JobRadar</h2><p>Kleine Firmen schreiben Stellen oft nur auf ihre eigene Website. JobRadar findet sie und bewertet, wie gut sie passen.</p>
+    <p class="wege"><a class="knopf" href="#jobradar">Groß ansehen</a> <a class="knopf hell" href="https://github.com/HeaddR-web/kmu-jobradar">Code auf GitHub</a></p></figcaption>
+</figure>
+
+<figure id="pruefwerkzeuge">
+  <div class="kachel rose"><dl>
+    <div><dt>Der Agent meldet</dt><dd>Alle SEO-Tests laufen durch</dd><dd class="gut">stimmt</dd></div>
+    <div><dd>Kein Platzhalter mehr auf der Seite</dd><dd class="falsch">stimmt nicht, einer steht noch drin</dd></div>
+    <div><dd>Kontaktseite ohne Fehler</dd><dd class="falsch">die Seite gibt es gar nicht</dd></div></dl></div>
+  <figcaption><h2>Prüfwerkzeuge für KI-Agenten</h2><p>KI-Agenten melden Arbeit manchmal zu früh als fertig. Das Werkzeug führt zu jeder Meldung einen Test aus. Der Fall ist nachgestellt, das Ergebnis echt.</p>
+    <p class="wege"><a class="knopf hell" href="https://github.com/HeaddR-web/agentic-workspace">Code auf GitHub</a></p></figcaption>
+</figure>
+
+<section class="breit arbeit"><h2>Wie ich arbeite</h2>
+  <div><p>Ich kläre den Ablauf und lege fest, was das Programm tun soll und was es nie tun darf. Den Code schreibt überwiegend Claude Code. Ich prüfe das Ergebnis und entscheide, ob es in den Einsatz geht.</p>
+  <p>Schreiben Sie mir gern auf <a href="https://www.linkedin.com/in/kim-noah-k%C3%A4mpf/">LinkedIn</a>.</p>
+  <p class="klein"><a href="impressum.html">Impressum</a></p></div></section>
+</main>
+
+<dialog id="anfragen" aria-labelledby="t-anfragen"><h2 id="t-anfragen">Prüfen Sie die KI selbst</h2>
   <div class="probe">
     <div><label for="nachricht">Anfrage, Sie können den Text ändern</label>
       <textarea id="nachricht" spellcheck="false"></textarea>
-      <div class="reihe" id="faelle" role="group" aria-label="Beispiele"></div></div>
+      <div class="wege" id="faelle" role="group" aria-label="Beispiele"></div></div>
     <div><table><thead><tr><th>Angabe</th><th>KI sagt</th><th>Prüfung</th></tr></thead><tbody id="angaben"></tbody></table>
-      <div aria-live="polite" style="margin-top:14px"><p id="fazit"></p><div class="entwurf" id="entwurf"></div></div></div>
+      <div aria-live="polite"><p id="fazit"></p><div class="entwurf" id="entwurf"></div></div></div>
   </div>
-  <p class="klein text" style="margin-top:18px">Die Antworten der KI sind feste Beispiele, die Prüfung rechnet wirklich. Der Ablauf ist noch nicht im Einsatz. <a href="https://github.com/HeaddR-web/anfrage-eingang-n8n">Code auf GitHub</a></p>
-</div></section>
+  <p class="klein">Die Antworten der KI sind feste Beispiele, die Prüfung rechnet wirklich. Der Ablauf ist noch nicht im Einsatz.</p></dialog>
 
-<section id="zettel" class="gelb"><div class="innen halb">
-  <div class="text"><h2>Klebezettel für Websites</h2>
-    <p>Wenn ich eine Website baue, kommen Rückmeldungen gern als „das da oben ist zu klein“. Mit Klebezettel klickt man auf die Stelle und schreibt die Anmerkung direkt dorthin.</p>
-    <p>Das geht auch auf dieser Seite. Drücken Sie den Knopf und klicken Sie dann auf eine beliebige Stelle. Der Zettel bleibt nur in Ihrem Browser.</p>
-    <div class="reihe" style="margin-top:20px" data-klebezettel-aus><button class="haupt" id="nehmen">Zettel ankleben</button></div>
-    <p class="klein" style="margin-top:18px"><a href="https://github.com/HeaddR-web/klebezettel">Code auf GitHub</a></p></div>
-  <figure><img src="bilder/zettel.png" width="1120" height="840" alt="Auf einer Website steht „Unser Saal hat Platz für 60 Gäste.“ Daran klebt eine Anmerkung von Anna: „Es sind 80 Plätze.“" loading="lazy"></figure>
-</div></section>
-
-<section id="chatbot" class="petrol"><div class="innen">
-  <h2 class="frage">„Wie viel Aufschlag auf Material?“</h2>
+<dialog id="chatbot" aria-labelledby="t-chatbot"><h2 id="t-chatbot">Gleiche Frage, zwei Antworten</h2>
+  <p>Gefragt wird „Wie viel Aufschlag auf Material?“</p>
   <div class="antworten">
-    <div><h3>Der Monteur fragt</h3><blockquote>Dazu finde ich in den Unterlagen, die du sehen kannst, nichts.</blockquote></div>
-    <div><h3>Der Chef fragt</h3><blockquote>Wir schlagen auf den Einkaufspreis von Material 25&nbsp;% auf.</blockquote></div></div>
-</div><div class="innen halb">
-  <div><h2>Chatbot für interne Firmenunterlagen</h2>
-    <p>Mitarbeitende fragen, der Chatbot antwortet aus den Unterlagen der Firma. Jede Person bekommt nur Auskunft aus Ordnern, die sie auch öffnen darf.</p>
-    <p>Alles läuft auf dem eigenen Rechner.</p>
-    <p class="klein"><a href="https://github.com/HeaddR-web/rag-chatbot-lokal">Code auf GitHub</a></p></div>
-  <figure><video controls muted playsinline preload="none" width="1000" height="812" poster="bilder/rollen-ende.png" src="bilder/rollen.mp4" aria-label="Aufnahme des Chatbots: Der Monteur bekommt keine Auskunft, der Chef bekommt die Zahlen."></video>
-    <figcaption>Die Aufnahme zu beiden Antworten. 29 Sekunden, ohne Ton, 1,5-fache Geschwindigkeit.</figcaption></figure>
-</div></section>
+    <div><h3>Der Monteur bekommt</h3><blockquote>Dazu finde ich in den Unterlagen, die du sehen kannst, nichts.</blockquote></div>
+    <div><h3>Der Chef bekommt</h3><blockquote>Wir schlagen auf den Einkaufspreis von Material 25&nbsp;% auf.</blockquote></div></div>
+  <video controls muted playsinline preload="none" width="1000" height="812" poster="bilder/rollen-ende.png" src="bilder/rollen.mp4" aria-label="Aufnahme des Chatbots: Der Monteur bekommt keine Auskunft, der Chef bekommt die Zahlen."></video>
+  <p class="klein">Die Aufnahme zu beiden Antworten. 29 Sekunden ohne Ton, 1,5-fache Geschwindigkeit.</p></dialog>
 
-<section id="pruefwerkzeuge"><div class="innen">
-  <div class="text"><h2>Prüfwerkzeuge für KI-Agenten</h2>
-    <p>KI-Agenten melden Arbeit manchmal als fertig, obwohl sie es nicht ist. Dieses Werkzeug führt zu jeder Meldung einen Test aus. Der Fall unten ist nachgestellt, das Ergebnis kommt aus dem Werkzeug.</p></div>
-<table class="gross"><thead><tr><th>Der Agent meldet</th><th>Der Test ergibt</th></tr></thead><tbody>
-    <tr><td>Alle SEO-Tests laufen durch</td><td>stimmt</td></tr>
-    <tr><td>Kein Platzhalter mehr auf der Seite</td><td class="fehlt">stimmt nicht, einer steht noch drin</td></tr>
-    <tr><td>Kontaktseite ohne Fehler</td><td class="fehlt">die Seite gibt es gar nicht</td></tr></tbody></table>
-  <p class="klein" style="margin-top:10px"><a href="https://github.com/HeaddR-web/agentic-workspace">Code auf GitHub</a></p>
-</div></section>
+<dialog id="jobradar" class="weit" aria-labelledby="t-jobradar"><h2 id="t-jobradar">JobRadar</h2>
+  <div class="rollbar"><img src="bilder/jobradar.png" width="2400" height="1455" alt="Liste mit Stellen, Firma, Ort und Bewertung in Prozent." loading="lazy"></div></dialog>
 
-<section id="jobradar" class="nacht"><div class="innen">
-  <div class="text"><h2>JobRadar</h2>
-    <p>Kleine Firmen schreiben Stellen oft nur auf ihre eigene Website. JobRadar sucht Firmen im Umkreis und liest ihre Karriereseiten. Zu jeder Stelle steht dabei, wie gut sie zum eigenen Profil passt.</p></div>
-  <figure><img src="bilder/jobradar.png" width="2400" height="1455" alt="Liste mit Stellen, Firma, Ort und Bewertung in Prozent." loading="lazy">
-    <figcaption><a href="https://github.com/HeaddR-web/kmu-jobradar">Code auf GitHub</a></figcaption></figure>
-</div></section>
-
-<footer><div class="innen"><div class="text">
-  <h2>Wie ich arbeite</h2>
-  <p>Ich kläre den Ablauf und lege fest, was das Programm tun soll und was es nie tun darf. Den Code schreibt überwiegend Claude Code. Ich prüfe das Ergebnis und entscheide, ob es in den Einsatz geht.</p>
-  <p>Zertifikate: IREB CPRE Foundation Level, Professional Scrum Master I, Professional Scrum Product Owner I.</p>
-  <p>Schreiben Sie mir gern auf <a href="https://www.linkedin.com/in/kim-noah-k%C3%A4mpf/">LinkedIn</a>.</p>
-  <p class="klein"><a href="impressum.html">Impressum</a></p>
-</div></div></footer>
-</main>
-<script src="blaetter.js"></script>
+<dialog id="cpre" class="schmal" aria-labelledby="t-cpre"><h2 id="t-cpre">CPRE Foundation Level</h2>
+  <img src="bilder/cpre.jpg" width="1241" height="1755" alt="Zertifikat Certified Professional for Requirements Engineering, Foundation Level, für Kim-Noah Kämpf vom 10. September 2025." loading="lazy"></dialog>
+<dialog id="psm" aria-labelledby="t-psm"><h2 id="t-psm">Professional Scrum Master I</h2>
+  <img src="bilder/psm.jpg" width="1650" height="1275" alt="Zertifikat Professional Scrum Master I für Kim-Noah Kämpf vom 16. Dezember 2025." loading="lazy">
+  <p><a href="https://scrum.org/certificates/1277938">Bei Scrum.org nachprüfen</a></p></dialog>
+<dialog id="pspo" aria-labelledby="t-pspo"><h2 id="t-pspo">Professional Scrum Product Owner I</h2>
+  <img src="bilder/pspo.jpg" width="1650" height="1275" alt="Zertifikat Professional Scrum Product Owner I für Kim-Noah Kämpf vom 17. Dezember 2025." loading="lazy">
+  <p><a href="https://scrum.org/certificates/1278278">Bei Scrum.org nachprüfen</a></p></dialog>
 <script src="regeln.js"></script>
 <script src="seite.js"></script>
 </body>
